@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import gwaiffeImage from '../../assets/gwaiffe .png'
 import gideonImage from '../../assets/mugabe gideon.jpeg'
@@ -73,6 +73,7 @@ const cards = [
 
 export default function Homepage() {
   const location = useLocation();
+  const [isNavOpen, setIsNavOpen] = useState(false);
 
   useEffect(() => {
     if (location.hash) {
@@ -87,35 +88,101 @@ export default function Homepage() {
     <div className="homepage-page">
 
       {/* ── Navbar ── */}
-      <nav className="homepage-nav">
+      <nav className={`homepage-nav${isNavOpen ? ' is-open' : ''}`}>
         <div className="nav-brand">
           <img className="nav-logo" src="/ILES-Logo.png" alt="ILES logo" onError={(e) => { e.target.style.display = 'none' }} />
           <span className="nav-name">ILES</span>
         </div>
-        <div className="nav-links">
-          <Link to="/" className="nav-link">Home</Link>
-          <Link to="/features" className="nav-link">Features</Link>
-          <a href="#team" className="nav-link">Team</a>
-          <Link to="/about" className="nav-link">About</Link>
-          <Link to="/help" className="nav-link">Help</Link>
-          <Link to="#contact" className="nav-link">Contact</Link>
+        <div className="nav-links" id="homepage-navigation">
+          <Link to="/" className="nav-link" onClick={() => setIsNavOpen(false)}>Home</Link>
+          <Link to="/features" className="nav-link" onClick={() => setIsNavOpen(false)}>Features</Link>
+          <a href="#team" className="nav-link" onClick={() => setIsNavOpen(false)}>Team</a>
+          <Link to="/about" className="nav-link" onClick={() => setIsNavOpen(false)}>About</Link>
+          <Link to="/help" className="nav-link" onClick={() => setIsNavOpen(false)}>Help</Link>
+          <Link to="#contact" className="nav-link" onClick={() => setIsNavOpen(false)}>Contact</Link>
         </div>
         <div className="nav-actions">
           <Link className="nav-login" to="/login">Login</Link>
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-label={isNavOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={isNavOpen}
+            aria-controls="homepage-navigation"
+            onClick={() => setIsNavOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
       </nav>
 
       <div className="homepage-cards">
 
-        {/* Hero Card */}
-        <section className="homepage-hero" id="features">
+        <section className="homepage-hero">
           <div className="homepage-copy">
-            <img className="homepage-logo" src="/ILES-Logo.png" alt="ILES logo" onError={(e) => { e.target.style.display = 'none' }} />
-            <h1>Internship Logging &amp; Evaluation System</h1>
-            <p>Streamline internship supervision, logging, and evaluations for students, supervisors, and administrators.</p>
+            <span className="homepage-eyebrow">
+              <span aria-hidden="true" />
+              Internship coordination platform
+            </span>
+            <h1>Every internship.<br />One clear workspace.</h1>
+            <p>
+              ILES brings weekly logs, supervisor reviews, and evaluations together
+              for students, workplace mentors, academic supervisors, and administrators.
+            </p>
             <div className="homepage-actions">
-              <Link className="homepage-primary-button" to="/signup">Get Started »</Link>
+              <Link className="homepage-primary-button" to="/signup">Create your account</Link>
+              <Link className="homepage-secondary-button" to="/features">Explore features</Link>
             </div>
+            <p className="homepage-trust-line">A shared workflow for students, supervisors, and administrators.</p>
+          </div>
+
+          <div className="homepage-preview" aria-label="Illustrative ILES workspace preview">
+            <div className="preview-heading">
+              <div>
+                <span className="preview-kicker">Sample workspace</span>
+                <h2>Internship overview</h2>
+              </div>
+              <span className="preview-status">IN PROGRESS</span>
+            </div>
+
+            <div className="preview-progress-card">
+              <div className="preview-progress-copy">
+                <div>
+                  <span>Placement progress</span>
+                  <strong>68%</strong>
+                </div>
+                <div className="preview-progress-track"><span /></div>
+                <small>Example progress view</small>
+              </div>
+            </div>
+
+            <div className="preview-activity-list">
+              <div className="preview-activity">
+                <span className="preview-step complete" aria-hidden="true">✓</span>
+                <div><strong>Weekly log</strong><small>Submitted for review</small></div>
+                <span className="preview-activity-state">Submitted</span>
+              </div>
+              <div className="preview-activity">
+                <span className="preview-step complete" aria-hidden="true">✓</span>
+                <div><strong>Supervisor review</strong><small>Feedback shared with student</small></div>
+                <span className="preview-activity-state">Reviewed</span>
+              </div>
+              <div className="preview-activity">
+                <span className="preview-step upcoming" aria-hidden="true">3</span>
+                <div><strong>Evaluation</strong><small>Track progress over time</small></div>
+                <span className="preview-activity-state">Next</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="homepage-role-section" id="features">
+          <div className="homepage-section-heading">
+            <span>Built for every role</span>
+            <h2>One platform, distinct workflows</h2>
+            <p>Everyone sees the work they need to do, from weekly reporting to placement oversight.</p>
           </div>
           <div className="homepage-features">
             <article>
@@ -124,7 +191,7 @@ export default function Homepage() {
               </div>
               <div>
                 <h2>Students</h2>
-                <p>Submit weekly logs, track progress, and receive supervisor feedback.</p>
+                <p>Submit weekly logs, track placement progress, and receive supervisor feedback.</p>
               </div>
             </article>
             <article>
@@ -133,7 +200,7 @@ export default function Homepage() {
               </div>
               <div>
                 <h2>Supervisors</h2>
-                <p>Review logs, evaluate interns, and manage assigned placements.</p>
+                <p>Review intern logs, share feedback, and complete weekly evaluations.</p>
               </div>
             </article>
             <article>
@@ -142,14 +209,12 @@ export default function Homepage() {
               </div>
               <div>
                 <h2>Administrators</h2>
-                <p>Manage placements, approvals, and system workflows from one place.</p>
+                <p>Coordinate users, placements, approvals, and system-wide workflows.</p>
               </div>
             </article>
-            {/* About & Help cards removed per user request */}
           </div>
         </section>
 
-        {/* Team Section */}
         <section className="homepage-team-section" id="team">
           <div className="team-header">
             <p>Team contributors</p>
@@ -199,8 +264,8 @@ export default function Homepage() {
               <span className="stat-lbl">Team members</span>
             </div>
             <div className="stat-item">
-              <span className="stat-num">500+</span>
-              <span className="stat-lbl">Deployments</span>
+              <span className="stat-num">3</span>
+              <span className="stat-lbl">Core workflows</span>
             </div>
             <div className="stat-item">
               <span className="stat-num">4</span>
@@ -262,7 +327,7 @@ export default function Homepage() {
             </div>
           </div>
 
-          <footer className="homepage-footer" id="contact">
+          <footer className="homepage-footer">
             <p>© {new Date().getFullYear()} ILES. All rights reserved.</p>
           </footer>
         </section>
