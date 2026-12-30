@@ -2104,3 +2104,170 @@ body {
     background: #edf2fa;
   }
 }
+
+.homepage-page {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(7 86 58 / 7%), transparent 32rem),
+    radial-gradient(ellipse at 92% 34%, rgb(16 54 106 / 6%), transparent 36rem),
+    var(--iles-page);
+}
+
+.homepage-cards {
+  width: min(1200px, 100%);
+  gap: clamp(22px, 3vw, 32px);
+  padding: clamp(24px, 4vw, 42px) 24px 0;
+}
+
+.homepage-page .homepage-hero {
+  position: relative;
+  overflow: hidden;
+  border-color: #c4cfdd;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(206 231 216 / 45%), transparent 38%),
+    #fff;
+  box-shadow: 0 20px 46px rgb(16 35 65 / 12%);
+}
+
+.homepage-page .homepage-hero::before {
+  position: absolute;
+  top: -150px;
+  right: 32%;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgb(7 86 58 / 8%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.homepage-page .homepage-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage-eyebrow {
+  padding: 8px 12px;
+  border: 1px solid #cfe2d5;
+  border-radius: 999px;
+  background: #f0f7f2;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+}
+
+.homepage-copy h1 span {
+  display: block;
+  margin-top: 0.08em;
+  color: var(--iles-green);
+}
+
+.homepage-copy > p:not(.homepage-trust-line) {
+  max-width: 48ch;
+}
+
+.homepage-preview {
+  box-shadow: 0 20px 36px rgb(12 32 60 / 24%);
+}
+
+.homepage-role-section {
+  border-color: #c4cfdd;
+  background: linear-gradient(180deg, #fff, #fbfcfe);
+  box-shadow: 0 14px 34px rgb(16 35 65 / 7%);
+}
+
+.homepage-role-section .homepage-features article {
+  box-shadow: 0 3px 12px rgb(16 35 65 / 3%);
+}
+
+.homepage-team-section {
+  border-color: #c4cfdd;
+  background: linear-gradient(180deg, #fff, #f8fafc);
+  box-shadow: 0 14px 34px rgb(16 35 65 / 7%);
+}
+
+.team-header {
+  margin-bottom: 24px;
+}
+
+.team-header > p {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px solid #cfe2d5;
+  border-radius: 999px;
+  background: #f0f7f2;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.team-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  border-color: #8fa3bb !important;
+  box-shadow: 0 12px 25px rgb(16 35 65 / 9%);
+}
+
+.homepage-stats {
+  border-color: #1d416e;
+  background: var(--iles-navy);
+  box-shadow: 0 12px 26px rgb(16 54 106 / 15%);
+}
+
+.homepage-stats .stat-item {
+  border-right-color: rgb(255 255 255 / 16%);
+  background: transparent;
+}
+
+.homepage-stats .stat-num {
+  color: #fff;
+}
+
+.homepage-stats .stat-lbl {
+  color: #d3deec;
+}
+
+.contact-card-section {
+  margin-top: 44px;
+  padding-top: 38px;
+  border-top: 1px solid var(--iles-border);
+}
+
+.contact-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  border-color: #8fa3bb;
+  box-shadow: 0 12px 24px rgb(16 35 65 / 8%);
+}
+
+.homepage-footer {
+  margin-top: 32px;
+}
+
+@media (max-width: 720px) {
+  .homepage-cards {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .homepage-page .homepage-hero {
+    border-radius: 18px;
+  }
+
+  .homepage-page .homepage-hero::before {
+    right: -80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .contact-card,
+  .homepage-role-section .homepage-features article {
+    transition: none;
+  }
+}

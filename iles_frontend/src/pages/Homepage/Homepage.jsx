@@ -126,7 +126,7 @@ export default function Homepage() {
               <span aria-hidden="true" />
               Internship coordination platform
             </span>
-            <h1>Every internship.<br />One clear workspace.</h1>
+            <h1>Every internship.<span>One clear workspace.</span></h1>
             <p>
               ILES brings weekly logs, supervisor reviews, and evaluations together
               for students, workplace mentors, academic supervisors, and administrators.
