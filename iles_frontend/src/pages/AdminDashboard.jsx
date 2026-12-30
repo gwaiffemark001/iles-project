@@ -533,304 +533,89 @@ function AdminDashboard() {
         pauseOnHover
         theme="colored"
       />
-      {/* Sidebar */}
-      <div style={{ width: '250px', backgroundColor: '#2c3e50', color: 'white', padding: '20px', position: 'sticky', top: '0', height: '100vh', overflowY: 'auto' }}>
-        <div style={{ marginBottom: '30px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-          <UserAvatar user={user} size="large" onClick={() => navigate('/app/profile')} />
+      <header className="admin-workspace-header">
+        <div className="admin-workspace-brand">
+          <img src="/ILES-Logo.png" alt="ILES logo" onError={(e) => { e.target.style.display = 'none' }} />
+          <span>ILES</span>
+        </div>
+        <div className="admin-workspace-profile">
+          <UserAvatar user={user} size="large" className="admin-avatar" onClick={() => navigate('/app/profile')} />
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <img src="/ILES-Logo.png" alt="ILES logo" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'contain' }} onError={(e) => { e.target.style.display = 'none' }} />
-              <h2 style={{ margin: 0 }}>ILES</h2>
-            </div>
-            <p style={{ margin: '0', fontSize: '14px', opacity: 0.8 }}>{user?.username || 'Admin'}</p>
-            <p style={{ margin: '0', fontSize: '12px', opacity: 0.6 }}>Administrator</p>
+            <strong>{user?.username || 'Admin'}</strong>
+            <span>Administrator</span>
           </div>
         </div>
-        
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <button 
-            onClick={() => setActiveSection('overview')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'overview' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            📊 Overview
+        <nav className="admin-workspace-nav" aria-label="Admin navigation">
+          <button type="button" className={`admin-nav-item ${activeSection === 'overview' ? 'active' : ''}`} onClick={() => setActiveSection('overview')}>Overview</button>
+          <button type="button" className={`admin-nav-item ${activeSection === 'users' ? 'active' : ''}`} onClick={() => setActiveSection('users')}>Users</button>
+          <button type="button" className={`admin-nav-item ${activeSection === 'placements' ? 'active' : ''}`} onClick={() => setActiveSection('placements')}>Placements</button>
+          <button type="button" className={`admin-nav-item ${activeSection === 'evaluations' ? 'active' : ''}`} onClick={() => setActiveSection('evaluations')}>Evaluations</button>
+          <button type="button" className={`admin-nav-item ${activeSection === 'criteria' ? 'active' : ''}`} onClick={() => setActiveSection('criteria')}>Criteria</button>
+          <button type="button" className={`admin-nav-item ${activeSection === 'profile' ? 'active' : ''}`} onClick={() => navigate('/app/profile')}>Profile</button>
+          <button type="button" className={`admin-nav-item ${activeSection === 'chat' ? 'active' : ''}`} onClick={() => setActiveSection('chat')}>
+            <span>Chat</span>
+            {chatUnreadCount > 0 && <span className="admin-nav-badge">{chatUnreadCount}</span>}
           </button>
-          <button 
-            onClick={() => setActiveSection('users')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'users' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            👥 Users
-          </button>
-          <button 
-            onClick={() => setActiveSection('placements')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'placements' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            🏢 Placements
-          </button>
-          <button 
-            onClick={() => setActiveSection('evaluations')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'evaluations' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            ⭐ Evaluations
-          </button>
-          <button 
-            onClick={() => setActiveSection('criteria')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'criteria' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            📋 Criteria
-          </button>
-          <button 
-            onClick={() => navigate('/app/profile')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'profile' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            👤 Profile
-          </button>
-          <button 
-            onClick={() => setActiveSection('chat')}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: activeSection === 'chat' ? '#34495e' : 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-          >
-            💬 Chat
-            {chatUnreadCount > 0 && <span style={{ padding: '2px 6px', backgroundColor: '#DC2626', color: 'white', borderRadius: '10px', fontSize: '11px', fontWeight: 'bold' }}>{chatUnreadCount}</span>}
-          </button>
-          <button 
-            onClick={fetchDashboardData}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: 'transparent',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            🔄 Refresh
-          </button>
+          <button type="button" className="admin-nav-item" onClick={fetchDashboardData}>Refresh data</button>
         </nav>
-        
-        <div style={{ marginTop: 'auto' }}>
-          <button 
-            onClick={logout}
-            style={{ 
-              padding: '10px', 
-              backgroundColor: '#E74C3C',
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '4px', 
-              cursor: 'pointer',
-              width: '100%'
-            }}
-          >
-            🚪 Logout
-          </button>
+        <div className="workspace-actions">
+          <button type="button" className="admin-nav-item logout" onClick={logout}>Log out</button>
         </div>
-      </div>
+      </header>
 
-      {/* Main Content */}
-      <div style={{ flex: 1, padding: '20px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h1 style={{ color: '#2c3e50', marginBottom: '10px' }}>Admin Dashboard</h1>
-          <p style={{ color: '#7f8c8d', marginBottom: '30px' }}>Manage your ILES system from one central location</p>
+      <main className="admin-main">
+        <div className="admin-main-inner">
+          <header className="admin-topbar">
+            <div>
+              <span className="admin-kicker">System administration</span>
+              <h1>Admin Dashboard</h1>
+              <p className="admin-subtitle">Manage the ILES system from one central location.</p>
+            </div>
+          </header>
 
           {activeSection === 'overview' && (
-            <div>
-              <h2 style={{ color: '#2c3e50', marginBottom: '20px' }}>System Overview</h2>
-              <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginBottom: '30px' }}>
-                <div 
-                  onClick={() => setActiveSection('users')}
-                  style={{ 
-                    flex: '1', 
-                    minWidth: '200px', 
-                    padding: '20px', 
-                    backgroundColor: '#3498DB', 
-                    borderRadius: '8px', 
-                    color: 'white', 
-                    textAlign: 'center',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    border: '2px solid transparent'
-                  }}
-                  onMouseEnter={(e) => e.target.style.border = '2px solid #fff'}
-                  onMouseLeave={(e) => e.target.style.border = '2px solid transparent'}
-                >
-                  <div style={{ fontSize: '32px', fontWeight: 'bold' }}>{stats?.total_students || 0}</div>
-                  <div style={{ fontSize: '14px', marginTop: '5px' }}>Total Students</div>
-                  <div style={{ fontSize: '12px', marginTop: '5px', opacity: 0.8 }}>Click to manage →</div>
-                </div>
-                <div 
-                  onClick={() => setActiveSection('placements')}
-                  style={{ 
-                    flex: '1', 
-                    minWidth: '200px', 
-                    padding: '20px', 
-                    backgroundColor: '#27AE60', 
-                    borderRadius: '8px', 
-                    color: 'white', 
-                    textAlign: 'center',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    border: '2px solid transparent'
-                  }}
-                  onMouseEnter={(e) => e.target.style.border = '2px solid #fff'}
-                  onMouseLeave={(e) => e.target.style.border = '2px solid transparent'}
-                >
-                  <div style={{ fontSize: '32px', fontWeight: 'bold' }}>{activePlacementsCount}</div>
-                  <div style={{ fontSize: '14px', marginTop: '5px' }}>Active Placements</div>
-                  <div style={{ fontSize: '12px', marginTop: '5px', opacity: 0.8 }}>Click to manage →</div>
-                </div>
-                <div 
-                  onClick={() => setActiveSection('evaluations')}
-                  style={{ 
-                    flex: '1', 
-                    minWidth: '200px', 
-                    padding: '20px', 
-                    backgroundColor: '#E67E22', 
-                    borderRadius: '8px', 
-                    color: 'white', 
-                    textAlign: 'center',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    border: '2px solid transparent'
-                  }}
-                  onMouseEnter={(e) => e.target.style.border = '2px solid #fff'}
-                  onMouseLeave={(e) => e.target.style.border = '2px solid transparent'}
-                >
-                  <div style={{ fontSize: '32px', fontWeight: 'bold' }}>{stats?.total_logs || 0}</div>
-                  <div style={{ fontSize: '14px', marginTop: '5px' }}>Total Logs</div>
-                  <div style={{ fontSize: '12px', marginTop: '5px', opacity: 0.8 }}>Click to manage →</div>
-                </div>
-                <div 
-                  onClick={() => setActiveSection('evaluations')}
-                  style={{ 
-                    flex: '1', 
-                    minWidth: '200px', 
-                    padding: '20px', 
-                    backgroundColor: '#9B59B6', 
-                    borderRadius: '8px', 
-                    color: 'white', 
-                    textAlign: 'center',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    border: '2px solid transparent'
-                  }}
-                  onMouseEnter={(e) => e.target.style.border = '2px solid #fff'}
-                  onMouseLeave={(e) => e.target.style.border = '2px solid transparent'}
-                >
-                  <div style={{ fontSize: '32px', fontWeight: 'bold' }}>{stats?.total_evaluations || 0}</div>
-                  <div style={{ fontSize: '14px', marginTop: '5px' }}>Total Evaluations</div>
-                  <div style={{ fontSize: '12px', marginTop: '5px', opacity: 0.8 }}>Click to manage →</div>
-                </div>
+            <section className="admin-overview">
+              <div className="admin-section-heading">
+                <h2>System overview</h2>
+                <p>Current activity across students, placements, logs, and evaluations.</p>
               </div>
-              
-              <div style={{ marginTop: '30px', padding: '20px', backgroundColor: '#f8f9fa', borderRadius: '8px', border: '1px solid #e9ecef' }}>
-                <h3 style={{ color: '#495057', marginBottom: '15px' }}>Quick Actions</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
-                  <button 
-                    onClick={() => setActiveSection('users')}
-                    style={{ 
-                      padding: '15px', 
-                      backgroundColor: '#007bff', 
-                      color: 'white', 
-                      border: 'none', 
-                      borderRadius: '6px', 
-                      cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    👥 Manage Users
-                  </button>
-                  <button 
-                    onClick={() => setActiveSection('placements')}
-                    style={{ 
-                      padding: '15px', 
-                      backgroundColor: '#28a745', 
-                      color: 'white', 
-                      border: 'none', 
-                      borderRadius: '6px', 
-                      cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    🏢 Manage Placements
-                  </button>
-                  <button 
-                    onClick={fetchDashboardData}
-                    style={{ 
-                      padding: '15px', 
-                      backgroundColor: '#17a2b8', 
-                      color: 'white', 
-                      border: 'none', 
-                      borderRadius: '6px', 
-                      cursor: 'pointer',
-                      fontSize: '14px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    🔄 Refresh Data
-                  </button>
-                </div>
+              <div className="admin-stat-grid">
+                <button type="button" className="admin-stat-card blue" onClick={() => setActiveSection('users')}>
+                  <span className="admin-stat-label">Total students</span>
+                  <strong className="admin-stat-value">{stats?.total_students ?? 0}</strong>
+                  <span className="admin-stat-hint">Open user management</span>
+                </button>
+                <button type="button" className="admin-stat-card green" onClick={() => setActiveSection('placements')}>
+                  <span className="admin-stat-label">Active placements</span>
+                  <strong className="admin-stat-value">{activePlacementsCount}</strong>
+                  <span className="admin-stat-hint">Review placements</span>
+                </button>
+                <button type="button" className="admin-stat-card amber" onClick={() => setActiveSection('evaluations')}>
+                  <span className="admin-stat-label">Total logs</span>
+                  <strong className="admin-stat-value">{stats?.total_logs ?? 0}</strong>
+                  <span className="admin-stat-hint">Review activity</span>
+                </button>
+                <button type="button" className="admin-stat-card violet" onClick={() => setActiveSection('evaluations')}>
+                  <span className="admin-stat-label">Evaluations</span>
+                  <strong className="admin-stat-value">{stats?.total_evaluations ?? 0}</strong>
+                  <span className="admin-stat-hint">View evaluations</span>
+                </button>
               </div>
-            </div>
+
+              <section className="admin-panel admin-quick-actions">
+                <div className="admin-panel-header">
+                  <div>
+                    <span className="admin-panel-kicker">Shortcuts</span>
+                    <h3>Quick actions</h3>
+                  </div>
+                </div>
+                <div className="admin-hero-actions">
+                  <button type="button" className="admin-secondary-btn" onClick={() => setActiveSection('users')}>Manage users</button>
+                  <button type="button" className="admin-secondary-btn" onClick={() => setActiveSection('placements')}>Manage placements</button>
+                  <button type="button" className="admin-secondary-btn" onClick={fetchDashboardData}>Refresh data</button>
+                </div>
+              </section>
+            </section>
           )}
 
           {activeSection === 'users' && (
@@ -1139,7 +924,7 @@ function AdminDashboard() {
             </Suspense>
           )}
         </div>
-      </div>
+      </main>
 
       {editingEntity && editingItem && (
         <div
