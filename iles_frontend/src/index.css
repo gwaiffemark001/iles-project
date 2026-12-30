@@ -23,3 +23,30 @@ body {
 #root {
   min-height: 100vh;
 }
+
+:root {
+  color-scheme: light;
+  --color-page: #dce4ef;
+  --color-surface: #fff;
+  --color-text: #0e1e35;
+  --color-muted: #42546c;
+  --color-primary: #10366a;
+  --color-primary-hover: #0a274f;
+  --color-accent: #07563a;
+  --color-accent-soft: #cee7d8;
+  --color-border: #b7c4d5;
+  --shadow-card: 0 10px 24px rgb(16 35 65 / 10%);
+  --radius-card: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:where(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid rgb(56 105 178 / 35%);
+  outline-offset: 2px;
+}
