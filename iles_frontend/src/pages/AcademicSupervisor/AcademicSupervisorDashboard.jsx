@@ -515,14 +515,13 @@ const AcademicSupervisorDashboard = () => {
           </div>
         </div>
       )}
-      <div className="sidebar">
-        <div className="sidebar-logo">
+      <header className="academic-workspace-header">
+        <div className="workspace-brand">
           <img className="sidebar-logo-img" src="/ILES-Logo.png" alt="ILES logo" onError={(e) => { e.target.style.display = 'none' }} />
           <span className="sidebar-logo-text">ILES</span>
         </div>
-        <div className="sidebar-role">Academic Supervisor</div>
-        <div className="sidebar-divider" />
-        <nav className="sidebar-nav">
+        <div className="workspace-role">Academic Supervisor</div>
+        <nav className="workspace-nav" aria-label="Academic supervisor navigation">
           <button className={`nav-item ${activeSection === "overview" ? "active" : ""}`} onClick={() => setActiveSection("overview")}>
             Dashboard
           </button>
@@ -551,10 +550,10 @@ const AcademicSupervisorDashboard = () => {
            </button>
         </nav>
         
-        <div className="sidebar-bottom">
+        <div className="workspace-actions">
           <button className="nav-item logout" onClick={() => navigate("/")}>Logout</button>
         </div>
-      </div>
+      </header>
 
       <div className="main">
         <div className="topbar">
