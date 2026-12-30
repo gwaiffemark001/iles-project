@@ -358,14 +358,13 @@ const StudentDashboard = () => {
           </div>
         </div>
       )}
-      <div className="sidebar">
-        <div className="sidebar-logo">
+      <header className="student-workspace-header">
+        <div className="workspace-brand">
           <img className="sidebar-logo-img" src="/ILES-Logo.png" alt="ILES logo" onError={(e) => { e.target.style.display = 'none' }} />
           <span className="sidebar-logo-text">ILES</span>
         </div>
-        <div className="sidebar-role">Student Intern</div>
-        <div className="sidebar-divider" />
-        <nav className="sidebar-nav">
+        <div className="workspace-role">Student Intern</div>
+        <nav className="workspace-nav" aria-label="Student workspace navigation">
           <button
             className={`nav-item ${activeTab === 'logs' ? 'active' : ''}`}
             onClick={() => setActiveTab('logs')}
@@ -411,12 +410,12 @@ const StudentDashboard = () => {
              {chatUnreadCount > 0 && <span style={{ marginLeft: '8px', padding: '2px 6px', backgroundColor: '#DC2626', color: 'white', borderRadius: '10px', fontSize: '11px', fontWeight: 'bold' }}>{chatUnreadCount}</span>}
            </button>
                    </nav>
-        <div className="sidebar-bottom">
+        <div className="workspace-actions">
           <button className="nav-item logout" onClick={logout}>
             Logout
           </button>
         </div>
-      </div>
+      </header>
 
       <div className="main">
         <div className="topbar">
@@ -430,6 +429,24 @@ const StudentDashboard = () => {
         
 
         <div className="content">
+          <section className="student-stat-grid" aria-label="Internship overview">
+            <div className="student-stat-card">
+              <span>Active placements</span>
+              <strong>{placements.filter((placement) => placement.status === 'active').length}</strong>
+            </div>
+            <div className="student-stat-card">
+              <span>Weekly logs</span>
+              <strong>{logs.length}</strong>
+            </div>
+            <div className="student-stat-card">
+              <span>Awaiting review</span>
+              <strong>{logs.filter((log) => log.status === 'submitted').length}</strong>
+            </div>
+            <div className="student-stat-card">
+              <span>Evaluations</span>
+              <strong>{evaluations.length}</strong>
+            </div>
+          </section>
           {pageError ? <div className="error-message page-alert">{pageError}</div> : null}
 
           {activeTab === 'notifications' && (
