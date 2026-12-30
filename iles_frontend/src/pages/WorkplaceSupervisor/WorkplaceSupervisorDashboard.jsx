@@ -301,14 +301,13 @@ export default function WorkplaceSupervisorDashboard() {
           </div>
         </div>
       )}
-      <aside className="workplace-sidebar">
+      <header className="workplace-workspace-header">
         <div className="workplace-brand">
           <img className="sidebar-logo-img" src="/ILES-Logo.png" alt="ILES logo" onError={(e) => { e.target.style.display = 'none' }} />
           <span className="sidebar-logo-text">ILES</span>
         </div>
-        <div className="workplace-role">Workplace Supervisor</div>
-        <div className="workplace-sidebar-divider" />
-        <div className="workplace-sidebar-nav">
+        <div className="workspace-role">Workplace Supervisor</div>
+        <nav className="workplace-workspace-nav" aria-label="Workplace supervisor navigation">
           <button className={`workplace-nav-item ${activeTab === 'placements' ? 'active' : ''}`} onClick={() => setActiveTab('placements')}>My Interns</button>
           <button className={`workplace-nav-item ${activeTab === 'logs' ? 'active' : ''}`} onClick={() => setActiveTab('logs')}>Weekly Logs</button>
           <button className={`workplace-nav-item ${activeTab === 'evaluations' ? 'active' : ''}`} onClick={() => setActiveTab('evaluations')}>Evaluations</button>
@@ -322,11 +321,11 @@ export default function WorkplaceSupervisorDashboard() {
           </button>
            <button className={`workplace-nav-item ${activeTab === 'criteria' ? 'active' : ''}`} onClick={() => setActiveTab('criteria')}>Criteria</button>
            <button className={`workplace-nav-item ${activeTab === 'profile' ? 'active' : ''}`} onClick={() => navigate('/app/profile')}>Profile</button>
-        </div>
-        <div className="workplace-sidebar-bottom">
+        </nav>
+        <div className="workspace-actions">
           <button className="workplace-nav-item logout" onClick={logout}>Logout</button>
         </div>
-      </aside>
+      </header>
 
       <main className="workplace-main">
         <header className="workplace-topbar">
@@ -352,12 +351,6 @@ export default function WorkplaceSupervisorDashboard() {
           <div className="workplace-stat-card green"><span className="workplace-stat-label">Approved Logs</span><span className="workplace-stat-value">{stats.approvedLogs}</span><span className="workplace-stat-hint">This period</span></div>
           <div className="workplace-stat-card violet"><span className="workplace-stat-label">Active Placements</span><span className="workplace-stat-value">{stats.activePlacements}</span><span className="workplace-stat-hint">Currently active</span></div>
         </section>
-
-        <nav className="workplace-tabs">
-          <button className={`workplace-tab ${activeTab === 'placements' ? 'active' : ''}`} onClick={() => setActiveTab('placements')}>My Interns</button>
-          <button className={`workplace-tab ${activeTab === 'logs' ? 'active' : ''}`} onClick={() => setActiveTab('logs')}>Weekly Logs</button>
-          <button className={`workplace-tab ${activeTab === 'evaluations' ? 'active' : ''}`} onClick={() => setActiveTab('evaluations')}>Evaluations</button>
-        </nav>
 
         {activeTab === 'notifications' && (
           <Suspense fallback={<TabLoadingFallback />}>
